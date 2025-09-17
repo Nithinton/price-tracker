@@ -1,0 +1,30 @@
+{
+  "name": "Price Tracker",
+  "description": "Track prices of products online.",
+  "version": "1.0",
+  "manifest_version": 3,
+  "action": {
+    "default_icon": "images/icon-16.png"
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-64.png",
+    "128": "images/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "host_permissions": [
+    "https://pricehistory.app/*"
+  ],
+  "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "css": ["global.css"],
+      "matches": [
+        "https://www.amazon.in/*"
+      ]
+    }
+  ]
+}
